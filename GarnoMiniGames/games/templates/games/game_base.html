@@ -1,6 +1,10 @@
 {% extends "base.html" %}
 {% load static %}
 {% block content %}
+    <div class="mb-4" id="quit-link-wrapper">
+        {% url 'home' as home_url %}
+        {% include "accounts/_back_link.html" with url=home_url label="Quitter la partie" %}
+    </div>
     <div class="row justify-content-center">
         <div class="{% block col_class %}col-md-8 col-lg-6{% endblock %}">
             <div class="card bg-dark text-light border-secondary shadow text-center">
@@ -20,9 +24,31 @@
                     {% include "games/partials/_game_result.html" %}
                 </div>
             </div>
-            <div class="text-center mt-3">
-                {% url 'home' as home_url %}
-                {% include "accounts/_back_link.html" with url=home_url label="Quitter la partie" %}
+        </div>
+    </div>
+    <div class="modal fade"
+         id="quit-modal"
+         tabindex="-1"
+         aria-labelledby="quit-modal-title"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-light">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title" id="quit-modal-title">
+                        <i class="bi bi-exclamation-triangle-fill me-2 text-warning"></i>Quitter la partie ?
+                    </h5>
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"
+                            aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body">Si tu quittes maintenant, la partie en cours sera perdue.</div>
+                <div class="modal-footer border-secondary">
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">Rester</button>
+                    <a href="{{ home_url }}" class="btn btn-danger">Quitter</a>
+                </div>
             </div>
         </div>
     </div>
@@ -30,5 +56,6 @@
 {% block scripts %}
     <script src="{% static 'friends/js/invite.js' %}"></script>
     <script src="{% static 'games/js/common.js' %}"></script>
+    <script src="{% static 'games/js/quitter.js' %}"></script>
     {% block game_scripts %}{% endblock %}
 {% endblock %}
