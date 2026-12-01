@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Jouer - GarnoMiniGames{% endblock %}
 {% block content %}
     <div class="jouer-page py-4" id="jeux">
@@ -27,9 +28,7 @@
                         <p class="text-secondary small mb-0">{{ element.jeu.description_courte }}</p>
                     </div>
                     <div class="d-flex gap-2">
-                        <button type="button"
-                                class="btn btn-outline-secondary btn-sm"
-                                onclick="window.location.reload();">
+                        <button type="button" class="btn btn-outline-secondary btn-sm js-actualiser">
                             <i class="bi bi-arrow-clockwise me-1"></i>
                             Actualiser
                         </button>
@@ -96,4 +95,7 @@
             </div>
         {% endfor %}
     </div>
+{% endblock %}
+{% block scripts %}
+    <script src="{% static 'games/js/update_btn.js' %}"></script>
 {% endblock %}
