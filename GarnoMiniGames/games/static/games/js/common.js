@@ -69,6 +69,7 @@ globalThis.GameCommon = (() => {
 
       switch (data.event) {
         case "player_joined":
+          document.body.dataset.roomCount = data.count;
           if (data.count >= 2) globalThis.setRoomFull?.(true);
           statusEl.textContent =
             data.count < 2
