@@ -61,8 +61,8 @@
                                 {% endif %}
                             </div>
                             <div class="card-body d-flex flex-column">
-                                <h5 class="card-title fw-bold">{{ jeu.nom }}</h5>
-                                <p class="card-text game-card-desc text-secondary flex-grow-1">
+                                <h5 class="card-title fw-bold px-3">{{ jeu.nom }}</h5>
+                                <p class="card-text game-card-desc text-secondary flex-grow-1 px-3">
                                     {{ jeu.description_courte|default:jeu.description|truncatewords:18 }}
                                 </p>
                                 {% if jeu.actif %}
