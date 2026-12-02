@@ -63,7 +63,6 @@ INSTALLED_APPS = [
     'games',
     'history',
     'ranking',
-    'django_extensions',
 ]
 
 MIDDLEWARE = [
